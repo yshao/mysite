@@ -1,0 +1,11 @@
+{
+  "active": true,
+  "started_at": "2026-12-20T23:32:27.640Z",
+  "original_prompt": "/autopilot /reverse-engineer-anything @./mysite/ , migrate over to a easily maintenable site in ./newsite , which is a redesign of the original website that retain all the contents/posts/functionalities . Design the new site with /ui-ux-pro-max:ui-ux-pro-max and also /humanizer:humanizer , and then /unslop . Make it ready to be deployed to the github.io with one deicision, include the github action ready. /goal-rider-author the new site fully rebuilt with deployment ready to github.io and sho...",
+  "session_id": "fb04745f-653e-41e5-b537-10365e2a4697",
+  "project_path": "/home/yshao/beanbean/ai-search/portfolio/newsite",
+  "reinforcement_count": 0,
+  "awaiting_confirmation": true,
+  "awaiting_confirmation_set_at": "2026-12-20T23:32:27.640Z",
+  "last_checked_at": "2026-12-20T23:32:27.640Z"
+}

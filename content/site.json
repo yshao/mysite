@@ -1,0 +1,23 @@
+{
+  "name": "Beanbean",
+  "role": "Applied AI Scientist",
+  "url": "https://yshao.github.io/mysite/",
+  "base": "/mysite",
+  "tagline": "I build machine learning for healthcare — models that hold up on real clinical data, from ingestion to the point of decision.",
+  "email": "beanbeandev@gmail.com",
+  "github": "https://github.com/yshao",
+  "nav": {
+    "about": "About",
+    "blog": "Writing",
+    "research": "Research",
+    "papers": "Publications",
+    "demos": "Demos",
+    "output": "References",
+    "cv": "CV"
+  },
+  "featured": [
+    {"label": "Writing", "title": "Quarto for an Academic Website", "description": "The long search for a site generator that treats a publication list as data.", "href": "posts/quarto-website/"},
+    {"label": "Research", "title": "VISLab - Current Research", "description": "What I worked on at WPI's VISLab.", "href": "posts/current-research/"},
+    {"label": "Publications", "title": "Peer-reviewed work", "description": "ICU sleep studies, ventilator-associated event surveillance, COVID acuity scoring.", "href": "papers.html"}
+  ]
+}
