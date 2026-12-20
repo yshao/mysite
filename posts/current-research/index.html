@@ -1,380 +1,248 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.2.269">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-<meta name="author" content="Yuping Shao">
-<meta name="dcterms.date" content="2022-05-18">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISLab - Current Research — Beanbean</title>
 <meta name="description" content="Current research I’m engaged in at VISLab">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16171A">
+<link rel="canonical" href="https://yshao.github.io/mysite/posts/current-research/index.html">
+<meta property="og:title" content="VISLab - Current Research">
+<meta property="og:description" content="Current research I’m engaged in at VISLab">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yshao.github.io/mysite/posts/current-research/index.html">
+<meta property="og:image" content="https://yshao.github.io/mysite/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
-<title>Yuping Shao - VISLab - Current Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="alternate" type="application/rss+xml" title="RSS" href="../blog.xml">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1.6em;
-  vertical-align: middle;
+/* tokens */
+:root {
+  --bg:#FAFAF8; --surface:#FFFFFF; --ink:#1A1D21; --muted:#5B6472;
+  --line:#E3E2DE; --accent:#A63056; --accent-bright:#E0517C;
+  --code-bg:#F0F0EC;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Public Sans",system-ui,-apple-system,sans-serif;
+  --serif:"Libre Bodoni",Georgia,serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#16171A; --surface:#1D1E22; --ink:#ECEAE4; --muted:#9AA1AC;
+    --line:#2E2F34; --accent:#E0517C; --accent-bright:#E0517C;
+    --code-bg:#24252A;
+  }
+}
+/* base */
+* { box-sizing:border-box; margin:0; }
+html { color-scheme:light dark; }
+body {
+  background:var(--bg); color:var(--ink);
+  font:400 1rem/1.65 var(--sans);
+  padding:clamp(20px,5vw,48px);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap { max-width:1020px; margin:0 auto; }
+.measure { max-width:68ch; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+/* motion */
+@media (prefers-reduced-motion: no-preference) {
+  body { animation:rise 300ms ease-out both; }
+  html.js .reveal { opacity:0; transform:translateY(12px);
+    transition:opacity 300ms ease-out, transform 300ms ease-out; }
+  html.js .reveal.revealed { opacity:1; transform:none; }
+}
+@keyframes rise { from { opacity:0; transform:translateY(12px); } }
+@media print { html.js .reveal { opacity:1; transform:none; } }
+
+/* skip link + header */
+.skip { position:absolute; left:16px; top:-64px; z-index:10;
+  background:var(--surface); color:var(--ink);
+  border:1px solid var(--line); padding:8px 16px;
+  font-size:.85rem; text-decoration:none; }
+.skip:focus { top:16px; }
+.site-header { display:flex; flex-wrap:wrap; align-items:baseline;
+  justify-content:space-between; gap:8px 32px;
+  padding-bottom:16px; border-bottom:1px solid var(--line); }
+.site-name { font:500 1.125rem var(--serif); color:var(--ink);
+  text-decoration:none; transition:color .15s; }
+.site-name:hover { color:var(--accent); }
+.site-nav { display:flex; flex-wrap:wrap; gap:4px 20px; }
+.site-nav a { color:var(--muted); text-decoration:none; font-size:.9rem;
+  padding:2px 0; border-bottom:1px solid transparent;
+  transition:color .15s, border-color .15s; }
+.site-nav a:hover { color:var(--ink); }
+.site-nav a[aria-current="page"] { color:var(--ink);
+  border-bottom-color:var(--accent); }
+
+/* mono labels */
+.label { font-family:var(--mono); font-size:.75rem; letter-spacing:.06em;
+  color:var(--muted); }
+.section-label { margin:56px 0 12px; }
+
+/* hero */
+.hero { padding:96px 0 8px; }
+.hero-name-row { display:flex; align-items:center; gap:24px; }
+.portrait { width:72px; height:72px; border-radius:16px;
+  border:1px solid var(--line); object-fit:cover; flex:none; }
+.hero h1 { font:700 clamp(3rem,9vw,5.5rem)/1.02 var(--serif);
+  letter-spacing:-0.02em; }
+.tagline { max-width:60ch; font-size:1.15rem; color:var(--muted);
+  margin-top:16px; }
+.links-row { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:24px; }
+.links-row a { color:var(--ink); font-weight:500; font-size:.95rem;
+  text-decoration:none; border-bottom:1px solid var(--line);
+  transition:color .15s, border-color .15s; }
+.links-row a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+
+/* hairline list rows (featured, recent posts, blog index) */
+.rows { border-top:1px solid var(--line); }
+.row { display:grid; grid-template-columns:130px 1fr auto;
+  column-gap:24px; row-gap:2px; align-items:baseline;
+  padding:20px 0; border-bottom:1px solid var(--line);
+  text-decoration:none; }
+a.row:hover .row-title, a.row:hover .row-arrow { color:var(--accent); }
+.row-label { grid-column:1; display:block; }
+.row-cats { display:block; margin-top:2px; }
+.row-title { grid-column:2; font:500 1.25rem/1.3 var(--serif);
+  color:var(--ink); transition:color .15s; }
+.row-desc { grid-column:2; color:var(--muted); font-size:.9rem; }
+.row-arrow { grid-column:3; grid-row:1; color:var(--muted);
+  transition:color .15s; }
+
+/* two-column section index grid */
+.section-grid { display:grid; grid-template-columns:1fr 1fr;
+  column-gap:48px; }
+.section-grid a { display:flex; justify-content:space-between;
+  align-items:baseline; padding:12px 0;
+  border-bottom:1px solid var(--line); color:var(--ink);
+  text-decoration:none; font-weight:500; font-size:.95rem;
+  transition:color .15s; }
+.section-grid a:hover { color:var(--accent); }
+
+/* page + article typography */
+.article { padding:56px 0; }
+.kicker { display:block; margin-bottom:12px; }
+.page-title { font:700 clamp(2rem,4vw,2.75rem)/1.15 var(--serif);
+  letter-spacing:-0.01em; margin:8px 0 0; }
+.post-title { font:700 clamp(2rem,5vw,3rem)/1.1 var(--serif);
+  letter-spacing:-0.01em; margin:8px 0 0; }
+.post-meta { margin-bottom:16px; }
+.article-body { max-width:68ch; margin-top:32px; }
+.article-body p { margin-bottom:16px; }
+.article-body h2 { font:500 1.5rem/1.3 var(--serif); margin:40px 0 12px; }
+.article-body h3 { font:500 1.2rem/1.3 var(--serif); margin:32px 0 8px; }
+.article-body h4 { font:600 1rem/1.4 var(--sans); margin:24px 0 8px; }
+.article-body ul, .article-body ol { margin:0 0 16px; padding-left:1.5rem; }
+.article-body li { margin-bottom:4px; }
+.article-body a { color:var(--accent); text-decoration:none; }
+.article-body a:hover { text-decoration:underline; }
+.article-body blockquote { border-left:2px solid var(--accent);
+  padding:2px 0 2px 20px; color:var(--muted); margin:0 0 16px; }
+.article-body code { font-family:var(--mono); font-size:.875em;
+  background:var(--code-bg); padding:2px 5px; border-radius:4px; }
+.article-body pre { background:var(--code-bg); border:1px solid var(--line);
+  padding:16px; overflow-x:auto; border-radius:8px; margin:0 0 16px; }
+.article-body pre code { background:none; padding:0; font-size:.85rem; }
+.article-body img { max-width:100%; border-radius:8px; }
+.article-body hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+.article-body table { border-collapse:collapse; margin:0 0 16px;
+  font-size:.9rem; }
+.article-body th, .article-body td { padding:8px 12px;
+  border-bottom:1px solid var(--line); }
+.article-body th { font-family:var(--mono); font-size:.75rem;
+  font-weight:500; color:var(--muted); }
+
+/* prev/next pager */
+.pager { border-top:1px solid var(--line); margin-top:64px; max-width:68ch; }
+.pager a { display:grid; grid-template-columns:90px 1fr; gap:24px;
+  align-items:baseline; padding:16px 0;
+  border-bottom:1px solid var(--line); text-decoration:none; }
+.pager a:hover .pager-title { color:var(--accent); }
+.pager-title { font:500 1.05rem var(--serif); color:var(--ink);
+  transition:color .15s; }
+
+/* footer */
+.site-footer { margin-top:96px; padding-top:20px;
+  border-top:1px solid var(--line); display:flex; flex-wrap:wrap;
+  gap:8px 24px; font-family:var(--mono); font-size:.75rem;
+  color:var(--muted); }
+.site-footer a { color:var(--muted); text-decoration:none;
+  transition:color .15s; }
+.site-footer a:hover { color:var(--ink); }
+
+/* responsive */
+@media (max-width:640px) {
+  .row { grid-template-columns:1fr auto; }
+  .row-label, .row-desc { grid-column:1; }
+  .row-title { grid-column:1; }
+  .row-arrow { grid-column:2; grid-row:1; }
+  .section-grid { grid-template-columns:1fr; }
+  .pager a { grid-template-columns:1fr; gap:4px; }
 }
 </style>
-
-
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../">
-<script src="../../site_libs/quarto-html/quarto.js"></script>
-<script src="../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 20,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit"
-  }
-}</script>
-<style>html{ scroll-behavior: smooth; }</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-
-
-<link rel="stylesheet" href="../../styles.css">
 </head>
-
-<body class="nav-fixed">
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container">
-    <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Yuping Shao</span>
-    </a>
-  </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
- <span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../about.html">
- <span class="menu-text">About/CV</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../publications.pdf">
- <span class="menu-text">Publications</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../reswork.html">
- <span class="menu-text">Experience</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../blog.html">
- <span class="menu-text">Journal/Blog</span></a>
-  </li>  
-</ul>
-              <div id="quarto-search" class="" title="Search"></div>
-          </div> <!-- /navcollapse -->
-      </div> <!-- /container-fluid -->
-    </nav>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="site-name" href="../index.html">Beanbean</a>
+  <nav class="site-nav" aria-label="Main"><a href="../about.html">About</a><a href="../blog.html">Writing</a><a href="../research.html">Research</a><a href="../papers.html">Publications</a><a href="../demos.html">Demos</a><a href="../output.html">References</a><a href="../cv.html">CV</a></nav>
 </header>
-<!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-body">
-      <h1 class="title">VISLab - Current Research</h1>
-                  <div>
-        <div class="description">
-          <p>Current research I’m engaged in at VISLab</p>
-        </div>
-      </div>
-                          <div class="quarto-categories">
-                <div class="quarto-category">data science</div>
-                <div class="quarto-category">misc</div>
-              </div>
-                  </div>
-  </div>
-    
-  <div class="quarto-title-meta-author">
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-heading">Affiliation</div>
-    
-      <div class="quarto-title-meta-contents">
-      <a href="https://yshao.github.io/mysite/">Yuping Shao</a> 
-    </div>
-      <div class="quarto-title-meta-contents">
-          <p class="affiliation">
-              <a href="https://zhang-vislab.github.io/">
-              VISLab @ Worcester Polytechnic Institute
-              </a>
-            </p>
-        </div>
-      </div>
-
-  <div class="quarto-title-meta">
-
-        
-      <div>
-      <div class="quarto-title-meta-heading">Published</div>
-      <div class="quarto-title-meta-contents">
-        <p class="date">May 18, 2022</p>
-      </div>
-    </div>
-    
-      
-    </div>
-    
-  
-  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
-   
-  <ul>
-  <li><a href="#how-i-come-to-pointcloud-registration" id="toc-how-i-come-to-pointcloud-registration" class="nav-link active" data-scroll-target="#how-i-come-to-pointcloud-registration">How I come to pointcloud registration</a></li>
-  <li><a href="#zero-shot-visual-recognition" id="toc-zero-shot-visual-recognition" class="nav-link" data-scroll-target="#zero-shot-visual-recognition">Zero-shot visual recognition</a></li>
-  <li><a href="#research-topics-relates-to-optimization" id="toc-research-topics-relates-to-optimization" class="nav-link" data-scroll-target="#research-topics-relates-to-optimization">Research topics relates to Optimization</a>
-  <ul>
-  <li><a href="#optimization-techniques" id="toc-optimization-techniques" class="nav-link" data-scroll-target="#optimization-techniques">Optimization techniques</a></li>
-  <li><a href="#optimization-assumptions" id="toc-optimization-assumptions" class="nav-link" data-scroll-target="#optimization-assumptions">Optimization assumptions</a></li>
-  </ul></li>
-  <li><a href="#application-topics-related-to-registration" id="toc-application-topics-related-to-registration" class="nav-link" data-scroll-target="#application-topics-related-to-registration">Application topics related to registration</a>
-  <ul>
-  <li><a href="#biomedical-imaging" id="toc-biomedical-imaging" class="nav-link" data-scroll-target="#biomedical-imaging">Biomedical imaging</a></li>
-  <li><a href="#n-dimensional-signals" id="toc-n-dimensional-signals" class="nav-link" data-scroll-target="#n-dimensional-signals">N-dimensional signals</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
-<!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
-
-
-
-
-<section id="how-i-come-to-pointcloud-registration" class="level1">
-<h1>How I come to pointcloud registration</h1>
+<main id="main">
+<div class="article"><p class="label post-meta">2022-05-18 · data science, misc</p><h1 class="post-title">VISLab - Current Research</h1><div class="article-body"><h2>How I come to pointcloud registration</h2>
 <p>I’ve been working for many years, on a disciplined procedure for an integrative merging between biomedical data and deep learning. To address this, I’ve been working with my advisor @ WPI to solve the fundamental problems that exist in multimodal dataset as an abstraction.</p>
 <p>Since data preprocessing and analysis could take up 85% of the time, we find this an area of opportunity for practical optimization. For heterogeneous, multi-modal data, this challenging and time-consuming task shares the fundamental problem - registration. A common and similar use-case is the navigation of autonomous vehicles, from which multi-modal datasets are plentiful and far less sparse and hence spurred much progress in computer vision methods for multi-modal data.</p>
 <p>Pointcloud is an N-dimensional dataset to perform research in multi-variate and multi-dimensional optimization. The bulk of my research is optimization methods on the registration problem - concretely, to improve upon the non-convexity of corresponding low dimensions, ie. the observational views of data. Since registration is a fundamental problem, it will show improvement on any downstream problem with any dataset, ie. domain adaptation, score ranking, tracking, etc.</p>
 <p>Hence, from here, I’m highly motivated to practical medical applications that could bring to data science the rigor of human reasoning and knowledge from the brain science/health science space.</p>
-</section>
-<section id="zero-shot-visual-recognition" class="level1">
-<h1>Zero-shot visual recognition</h1>
+<h2>Zero-shot visual recognition</h2>
 <p>An area of immense interest is to connect the mechanisms that lead to safe and reliable machine learning/deep learning system. To this end, visual and semantics reasoning in the processing of the multi-modal representation is necessary for the compositionality of “objectness”. To exhibit robustness in this type of recognition system is the primary aim of zero-shot recognition.</p>
 <p>Mathematically, the pointcloud registration could be considered as a visual representation of graphical relationships between neighborhoods, this leads to an interoperability between several mathematical frameworks between patch-based (pixel, voxel, lines) and graph-based (network, node/links graph, DAG) representations. Illustraing the a variety of forms and formulations of duality between patch and graph.</p>
 <p>This duality makes it possible for variety of sampling assumptions to match between different sensor modalities. The matching depends on assumptions in regard to the modality. Hence, a rich area of possibilities that exist in building compositionality between the modalities based on sampling functions.</p>
-</section>
-<section id="research-topics-relates-to-optimization" class="level1">
-<h1>Research topics relates to Optimization</h1>
-<section id="optimization-techniques" class="level2">
-<h2 class="anchored" data-anchor-id="optimization-techniques">Optimization techniques</h2>
-<pre><code>Sparsity
-Regularization</code></pre>
-</section>
-<section id="optimization-assumptions" class="level2">
-<h2 class="anchored" data-anchor-id="optimization-assumptions">Optimization assumptions</h2>
-<pre><code>Diffusion or the markov assumption
-Prototypes or component analysis</code></pre>
-</section>
-</section>
-<section id="application-topics-related-to-registration" class="level1">
-<h1>Application topics related to registration</h1>
-<section id="biomedical-imaging" class="level2">
-<h2 class="anchored" data-anchor-id="biomedical-imaging">Biomedical imaging</h2>
-<pre><code>Photo-acoustic medicine
-Ultrasound</code></pre>
-</section>
-<section id="n-dimensional-signals" class="level2">
-<h2 class="anchored" data-anchor-id="n-dimensional-signals">N-dimensional signals</h2>
-<pre><code>multi-modal signals/sensor fusion
-system-based synchronization</code></pre>
-
-
-</section>
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div quarto-reuse="quarto-reuse" class="quarto-appendix-contents"><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></div></section><section class="quarto-appendix-contents"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{shao2022,
-  author = {Yuping Shao},
-  title = {VISLab - {Current} {Research}},
-  date = {2022-05-18},
-  url = {https://yshao.github.io/mysite//posts/current-research},
-  langid = {en}
-}
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-shao2022" class="csl-entry quarto-appendix-citeas" role="doc-biblioentry">
-Yuping Shao. 2022. <span>“VISLab - Current Research.”</span> May 18,
-2022. <a href="https://yshao.github.io/mysite//posts/current-research">https://yshao.github.io/mysite//posts/current-research</a>.
-</div></div></section></div></main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
+<h2>Research topics relates to Optimization</h2>
+<h2>Optimization techniques</h2>
+<pre><code>
+Sparsity
+Regularization
+</code></pre>
+<h2>Optimization assumptions</h2>
+<pre><code>
+Diffusion or the markov assumption
+Prototypes or component analysis
+</code></pre>
+<h2>Application topics related to registration</h2>
+<h2>Biomedical imaging</h2>
+<pre><code>
+Photo-acoustic medicine
+Ultrasound
+</code></pre>
+<h2>N-dimensional signals</h2>
+<pre><code>
+multi-modal signals/sensor fusion
+system-based synchronization
+</code></pre></div><nav class="pager" aria-label="More posts"><a href="../posts/graduate/"><span class="label">Previous</span><span class="pager-title">Graduate (Master)</span></a><a href="../posts/association-correlation-causation/"><span class="label">Next</span><span class="pager-title">Association, correlation, causation</span></a></nav></div>
+</main>
+<footer class="site-footer wrap"><span>© 2026 Beanbean</span><a href="mailto:beanbeandev@gmail.com">Email</a><a href="https://github.com/yshao">GitHub</a><a href="../blog.xml">RSS</a></footer>
+<script>document.documentElement.classList.add("js")</script>
+<script>
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var els = document.querySelectorAll(".reveal");
+  var fallback = function () {
+    els.forEach(function (el) { el.classList.add("revealed"); });
   };
-  anchorJS.add('.anchored');
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    target: function(trigger) {
-      return trigger.previousElementSibling;
-    }
-  });
-  clipboard.on('success', function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  });
-  function tippyHover(el, contentFn) {
-    const config = {
-      allowHTML: true,
-      content: contentFn,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start'
-    };
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      return note.innerHTML;
+  if (!("IntersectionObserver" in window)) { fallback(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("revealed"); io.unobserve(e.target); }
     });
-  }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
-      });
-    }
-  }
-});
+  }, { rootMargin: "0px 0px -10% 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();
 </script>
-</div> <!-- /content -->
-
-
-
-<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
-</body></html>
+</body>
+</html>
