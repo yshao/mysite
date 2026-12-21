@@ -1,227 +1,302 @@
-<!doctype html>
-<html lang="en">
-<head>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>References — Yuping Shao</title>
-<meta name="description" content="Peer-reviewed papers, with DOIs">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF8">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16171A">
-<link rel="canonical" href="https://yshao.github.io/mysite/output.html">
-<meta property="og:title" content="References">
-<meta property="og:description" content="Peer-reviewed papers, with DOIs">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://yshao.github.io/mysite/output.html">
-<meta property="og:image" content="https://yshao.github.io/mysite/assets/img/social-card.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="quarto-1.2.269">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="alternate" type="application/rss+xml" title="RSS" href="./blog.xml">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Yuping Shao – output</title>
 <style>
-/* tokens */
-:root {
-  --bg:#FAFAF8; --surface:#FFFFFF; --ink:#1A1D21; --muted:#5B6472;
-  --line:#E3E2DE; --accent:#A63056; --accent-bright:#E0517C;
-  --code-bg:#F0F0EC;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --sans:"Public Sans",system-ui,-apple-system,sans-serif;
-  --serif:"Libre Bodoni",Georgia,serif;
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1.6em;
+  vertical-align: middle;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#16171A; --surface:#1D1E22; --ink:#ECEAE4; --muted:#9AA1AC;
-    --line:#2E2F34; --accent:#E0517C; --accent-bright:#E0517C;
-    --code-bg:#24252A;
-  }
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
 }
-/* base */
-* { box-sizing:border-box; margin:0; }
-html { color-scheme:light dark; }
-body {
-  background:var(--bg); color:var(--ink);
-  font:400 1rem/1.65 var(--sans);
-  padding:clamp(20px,5vw,48px);
-  -webkit-font-smoothing:antialiased;
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
 }
-.wrap { max-width:1020px; margin:0 auto; }
-.measure { max-width:68ch; }
-:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-
-/* motion */
-@media (prefers-reduced-motion: no-preference) {
-  body { animation:rise 300ms ease-out both; }
-  html.js .reveal { opacity:0; transform:translateY(12px);
-    transition:opacity 300ms ease-out, transform 300ms ease-out; }
-  html.js .reveal.revealed { opacity:1; transform:none; }
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
 }
-@keyframes rise { from { opacity:0; transform:translateY(12px); } }
-@media print { html.js .reveal { opacity:1; transform:none; } }
-
-/* skip link + header */
-.skip { position:absolute; left:16px; top:-64px; z-index:10;
-  background:var(--surface); color:var(--ink);
-  border:1px solid var(--line); padding:8px 16px;
-  font-size:.85rem; text-decoration:none; }
-.skip:focus { top:16px; }
-.site-header { display:flex; flex-wrap:wrap; align-items:baseline;
-  justify-content:space-between; gap:8px 32px;
-  padding-bottom:16px; border-bottom:1px solid var(--line); }
-.site-name { font:500 1.125rem var(--serif); color:var(--ink);
-  text-decoration:none; transition:color .15s; }
-.site-name:hover { color:var(--accent); }
-.site-nav { display:flex; flex-wrap:wrap; gap:4px 20px; }
-.site-nav a { color:var(--muted); text-decoration:none; font-size:.9rem;
-  padding:2px 0; border-bottom:1px solid transparent;
-  transition:color .15s, border-color .15s; }
-.site-nav a:hover { color:var(--ink); }
-.site-nav a[aria-current="page"] { color:var(--ink);
-  border-bottom-color:var(--accent); }
-
-/* mono labels */
-.label { font-family:var(--mono); font-size:.75rem; letter-spacing:.06em;
-  color:var(--muted); }
-.section-label { margin:56px 0 12px; }
-
-/* hero */
-.hero { padding:96px 0 8px; }
-.hero-name-row { display:flex; align-items:center; gap:24px; }
-.portrait { width:72px; height:72px; border-radius:16px;
-  border:1px solid var(--line); object-fit:cover; flex:none; }
-.hero h1 { font:700 clamp(3rem,9vw,5.5rem)/1.02 var(--serif);
-  letter-spacing:-0.02em; }
-.tagline { max-width:60ch; font-size:1.15rem; color:var(--muted);
-  margin-top:16px; }
-.links-row { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:24px; }
-.links-row a { color:var(--ink); font-weight:500; font-size:.95rem;
-  text-decoration:none; border-bottom:1px solid var(--line);
-  transition:color .15s, border-color .15s; }
-.links-row a:hover { color:var(--accent); border-bottom-color:var(--accent); }
-
-/* hairline list rows (featured, recent posts, blog index) */
-.rows { border-top:1px solid var(--line); }
-.row { display:grid; grid-template-columns:130px 1fr auto;
-  column-gap:24px; row-gap:2px; align-items:baseline;
-  padding:20px 0; border-bottom:1px solid var(--line);
-  text-decoration:none; }
-a.row:hover .row-title, a.row:hover .row-arrow { color:var(--accent); }
-.row-label { grid-column:1; display:block; }
-.row-cats { display:block; margin-top:2px; }
-.row-title { grid-column:2; font:500 1.25rem/1.3 var(--serif);
-  color:var(--ink); transition:color .15s; }
-.row-desc { grid-column:2; color:var(--muted); font-size:.9rem; }
-.row-arrow { grid-column:3; grid-row:1; color:var(--muted);
-  transition:color .15s; }
-
-/* two-column section index grid */
-.section-grid { display:grid; grid-template-columns:1fr 1fr;
-  column-gap:48px; }
-.section-grid a { display:flex; justify-content:space-between;
-  align-items:baseline; padding:12px 0;
-  border-bottom:1px solid var(--line); color:var(--ink);
-  text-decoration:none; font-weight:500; font-size:.95rem;
-  transition:color .15s; }
-.section-grid a:hover { color:var(--accent); }
-
-/* page + article typography */
-.article { padding:56px 0; }
-.kicker { display:block; margin-bottom:12px; }
-.page-title { font:700 clamp(2rem,4vw,2.75rem)/1.15 var(--serif);
-  letter-spacing:-0.01em; margin:8px 0 0; }
-.post-title { font:700 clamp(2rem,5vw,3rem)/1.1 var(--serif);
-  letter-spacing:-0.01em; margin:8px 0 0; }
-.post-meta { margin-bottom:16px; }
-.article-body { max-width:68ch; margin-top:32px; }
-.article-body p { margin-bottom:16px; }
-.article-body h2 { font:500 1.5rem/1.3 var(--serif); margin:40px 0 12px; }
-.article-body h3 { font:500 1.2rem/1.3 var(--serif); margin:32px 0 8px; }
-.article-body h4 { font:600 1rem/1.4 var(--sans); margin:24px 0 8px; }
-.article-body ul, .article-body ol { margin:0 0 16px; padding-left:1.5rem; }
-.article-body li { margin-bottom:4px; }
-.article-body a { color:var(--accent); text-decoration:none; }
-.article-body a:hover { text-decoration:underline; }
-.article-body blockquote { border-left:2px solid var(--accent);
-  padding:2px 0 2px 20px; color:var(--muted); margin:0 0 16px; }
-.article-body code { font-family:var(--mono); font-size:.875em;
-  background:var(--code-bg); padding:2px 5px; border-radius:4px; }
-.article-body pre { background:var(--code-bg); border:1px solid var(--line);
-  padding:16px; overflow-x:auto; border-radius:8px; margin:0 0 16px; }
-.article-body pre code { background:none; padding:0; font-size:.85rem; }
-.article-body img { max-width:100%; border-radius:8px; }
-.article-body hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
-.article-body table { border-collapse:collapse; margin:0 0 16px;
-  font-size:.9rem; }
-.article-body th, .article-body td { padding:8px 12px;
-  border-bottom:1px solid var(--line); }
-.article-body th { font-family:var(--mono); font-size:.75rem;
-  font-weight:500; color:var(--muted); }
-
-/* prev/next pager */
-.pager { border-top:1px solid var(--line); margin-top:64px; max-width:68ch; }
-.pager a { display:grid; grid-template-columns:90px 1fr; gap:24px;
-  align-items:baseline; padding:16px 0;
-  border-bottom:1px solid var(--line); text-decoration:none; }
-.pager a:hover .pager-title { color:var(--accent); }
-.pager-title { font:500 1.05rem var(--serif); color:var(--ink);
-  transition:color .15s; }
-
-/* footer */
-.site-footer { margin-top:96px; padding-top:20px;
-  border-top:1px solid var(--line); display:flex; flex-wrap:wrap;
-  gap:8px 24px; font-family:var(--mono); font-size:.75rem;
-  color:var(--muted); }
-.site-footer a { color:var(--muted); text-decoration:none;
-  transition:color .15s; }
-.site-footer a:hover { color:var(--ink); }
-
-/* responsive */
-@media (max-width:640px) {
-  .row { grid-template-columns:1fr auto; }
-  .row-label, .row-desc { grid-column:1; }
-  .row-title { grid-column:1; }
-  .row-arrow { grid-column:2; grid-row:1; }
-  .section-grid { grid-template-columns:1fr; }
-  .pager a { grid-template-columns:1fr; gap:4px; }
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
 }
 </style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header wrap">
-  <a class="site-name" href="./index.html">Yuping Shao</a>
-  <nav class="site-nav" aria-label="Main"><a href="./about.html">About</a><a href="./blog.html">Writing</a><a href="./research.html">Research</a><a href="./papers.html">Publications</a><a href="./demos.html">Demos</a><a href="./output.html" aria-current="page">References</a><a href="./cv.html">CV</a></nav>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Yuping Shao</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html">
+ <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html">
+ <span class="menu-text">About/CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./publications.pdf">
+ <span class="menu-text">Publications</span></a>
+  </li>  
+</ul>
+              <div id="quarto-search" class="" title="Search"></div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
 </header>
-<main id="main">
-<div class="article"><header><p class="label kicker">Yuping Shao</p><h1 class="page-title">References</h1></header><div class="article-body"><h2>References</h2>
-<p>Bucklin, Abigail A, Wolfgang Ganglberger, Syed A Quadri, Ryan A Tesh, Noor Adra, Madalena Da Silva Cardoso, Michael J Leone, et al. 2022. “High Prevalence of Sleep-Disordered Breathing in the Intensive Care Unit - a Cross-Sectional Study.” Sleep &amp; Breathing = Schlaf &amp; Atmung. https://doi.org/10.1007/s11325-022-02698-9.</p>
-<p>Ganglberger, Wolfgang, Parimala Velpula Krishnamurthy, Syed Quadri, Ryan Tesh, Abigail Bucklin, Noor Adra, Madalena Cardoso, et al. 2021. “Sleep in the Intensive Care Unit Through the Lens of Breathing and Heart Rate Variability: A Cross-Sectional Study.” https://doi.org/10.1101/2021.09.23.21264039.</p>
-<p>Mukerji, Shibani S., Sudeshna Das, Haitham Alabsi, Laura N. Brenner, Aayushee Jain, Colin Magdamo, Sarah I. Collens, et al. 2021. “Prolonged Intubation in Patients with Prior Cerebrovascular Disease and COVID-19.” Frontiers in Neurology 12. https://doi.org/10.3389/fneur.2021.642912.</p>
-<p>Shashikumar, Supreeth P., Gabriel Wardi, Paulina Paul, Morgan Carlile, Laura N. Brenner, Kathryn A. Hibbert, Crystal M. North, et al. 2021. “Development and Prospective Validation of a Deep Learning Algorithm for Predicting Need for Mechanical Ventilation.” Chest 159 (6): 2264–73. https://doi.org/https://doi.org/10.1016/j.chest.2020.12.009.</p>
-<p>Shenoy, Erica S, Eric S Rosenthal, Siddharth Biswal, Manohar Ghanta, Erin E Ryan, Yu-Ping Shao, Dolores Suslak, et al. 2017. “Real-Time Automated Surveillance for Ventilator Associated Events Using Streaming Electronic Health Data.” Open Forum Infectious Diseases 4 (suppl_1): S633–33. https://doi.org/10.1093/ofid/ofx163.1681.</p>
-<p>Shenoy, Erica, Eric Rosenthal, Yu-Ping Shao, Siddharth Biswal, Manohar Ghanta, Erin Ryan, Dolores Suslak, et al. 2018. “Real-Time, Automated Detection of Ventilator-Associated Events: Avoiding Missed Detections, Misclassifications, and False Detections Due to Human Error.” Infection Control &amp; Hospital Epidemiology 39 (May): 1–8. https://doi.org/10.1017/ice.2018.97.</p>
-<p>Sun, Haoqi, Aayushee Jain, Michael J Leone, Haitham S Alabsi, Laura N Brenner, Elissa Ye, Wendong Ge, et al. 2020. “CoVA: An Acuity Score for Outpatient Screening that Predicts Coronavirus Disease 2019 Prognosis.” The Journal of Infectious Diseases 223 (1): 38–46. https://doi.org/10.1093/infdis/jiaa663.</p>
-<p>Tabaeizadeh, Mohammad, Hassan Aboul Nour, Maryum Shoukat, Haoqi Sun, Jing Jin, Farrukh Javed, Solomon Kassa, et al. 2020. “Burden of Epileptiform Activity Predicts Discharge Neurologic Outcomes in Severe Acute Ischemic Stroke.” Neurocritical Care 32: 697–706.</p>
-<p>Zafar, Sahar, Eric Rosenthal, Jin Jing, Elahe Bordbar, Solomon Kassa, Mohammad Tabaeizadeh, Hassan Aboul Nour, et al. 2020. “36: BURDEN OF EEG ICTAL-INTERICTAL CONTINUUM ACTIVITY PREDICTS POOR OUTCOME IN CRITICALLY ILL PATIENTS.” Critical Care Medicine 48 (1).</p></div></div>
-</main>
-<footer class="site-footer wrap"><span>© 2026 Yuping Shao</span><a href="mailto:beanbeandev@gmail.com">Email</a><a href="https://github.com/yshao">GitHub</a><a href="./blog.xml">RSS</a></footer>
-<script>document.documentElement.classList.add("js")</script>
-<script>
-(function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var els = document.querySelectorAll(".reveal");
-  var fallback = function () {
-    els.forEach(function (el) { el.classList.add("revealed"); });
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+
+
+
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="doc-bibliography">
+<div id="ref-PMID:35971023" class="csl-entry" role="doc-biblioentry">
+Bucklin, Abigail A, Wolfgang Ganglberger, Syed A Quadri, Ryan A Tesh, Noor Adra, Madalena Da Silva Cardoso, Michael J Leone, et al. 2022. <span>“High Prevalence of Sleep-Disordered Breathing in the Intensive Care Unit - a Cross-Sectional Study.”</span> <em>Sleep &amp; Breathing = Schlaf &amp; Atmung</em>. <a href="https://doi.org/10.1007/s11325-022-02698-9">https://doi.org/10.1007/s11325-022-02698-9</a>.
+</div>
+<div id="ref-unknown" class="csl-entry" role="doc-biblioentry">
+Ganglberger, Wolfgang, Parimala Velpula Krishnamurthy, Syed Quadri, Ryan Tesh, Abigail Bucklin, Noor Adra, Madalena Cardoso, et al. 2021. <span>“Sleep in the Intensive Care Unit Through the Lens of Breathing and Heart Rate Variability: A Cross-Sectional Study.”</span> <a href="https://doi.org/10.1101/2021.09.23.21264039">https://doi.org/10.1101/2021.09.23.21264039</a>.
+</div>
+<div id="ref-10.3389/fneur.2021.642912" class="csl-entry" role="doc-biblioentry">
+Mukerji, Shibani S., Sudeshna Das, Haitham Alabsi, Laura N. Brenner, Aayushee Jain, Colin Magdamo, Sarah I. Collens, et al. 2021. <span>“Prolonged Intubation in Patients with Prior Cerebrovascular Disease and COVID-19.”</span> <em>Frontiers in Neurology</em> 12. <a href="https://doi.org/10.3389/fneur.2021.642912">https://doi.org/10.3389/fneur.2021.642912</a>.
+</div>
+<div id="ref-SHASHIKUMAR20212264" class="csl-entry" role="doc-biblioentry">
+Shashikumar, Supreeth P., Gabriel Wardi, Paulina Paul, Morgan Carlile, Laura N. Brenner, Kathryn A. Hibbert, Crystal M. North, et al. 2021. <span>“Development and Prospective Validation of a Deep Learning Algorithm for Predicting Need for Mechanical Ventilation.”</span> <em>Chest</em> 159 (6): 2264–73. https://doi.org/<a href="https://doi.org/10.1016/j.chest.2020.12.009">https://doi.org/10.1016/j.chest.2020.12.009</a>.
+</div>
+<div id="ref-10.1093/ofid/ofx163.1681" class="csl-entry" role="doc-biblioentry">
+Shenoy, Erica S, Eric S Rosenthal, Siddharth Biswal, Manohar Ghanta, Erin E Ryan, Yu-Ping Shao, Dolores Suslak, et al. 2017. <span>“<span class="nocase">Real-Time Automated Surveillance for Ventilator Associated Events Using Streaming Electronic Health Data</span>.”</span> <em>Open Forum Infectious Diseases</em> 4 (suppl_1): S633–33. <a href="https://doi.org/10.1093/ofid/ofx163.1681">https://doi.org/10.1093/ofid/ofx163.1681</a>.
+</div>
+<div id="ref-article" class="csl-entry" role="doc-biblioentry">
+Shenoy, Erica, Eric Rosenthal, Yu-Ping Shao, Siddharth Biswal, Manohar Ghanta, Erin Ryan, Dolores Suslak, et al. 2018. <span>“Real-Time, Automated Detection of Ventilator-Associated Events: Avoiding Missed Detections, Misclassifications, and False Detections Due to Human Error.”</span> <em>Infection Control &amp; Hospital Epidemiology</em> 39 (May): 1–8. <a href="https://doi.org/10.1017/ice.2018.97">https://doi.org/10.1017/ice.2018.97</a>.
+</div>
+<div id="ref-10.1093/infdis/jiaa663" class="csl-entry" role="doc-biblioentry">
+Sun, Haoqi, Aayushee Jain, Michael J Leone, Haitham S Alabsi, Laura N Brenner, Elissa Ye, Wendong Ge, et al. 2020. <span>“<span class="nocase">CoVA: An Acuity Score for Outpatient Screening that Predicts Coronavirus Disease 2019 Prognosis</span>.”</span> <em>The Journal of Infectious Diseases</em> 223 (1): 38–46. <a href="https://doi.org/10.1093/infdis/jiaa663">https://doi.org/10.1093/infdis/jiaa663</a>.
+</div>
+<div id="ref-Tabaeizadeh2020BurdenOE" class="csl-entry" role="doc-biblioentry">
+Tabaeizadeh, Mohammad, Hassan Aboul Nour, Maryum Shoukat, Haoqi Sun, Jing Jin, Farrukh Javed, Solomon Kassa, et al. 2020. <span>“Burden of Epileptiform Activity Predicts Discharge Neurologic Outcomes in Severe Acute Ischemic Stroke.”</span> <em>Neurocritical Care</em> 32: 697–706.
+</div>
+<div id="ref-ctx5089165420004746" class="csl-entry" role="doc-biblioentry">
+Zafar, Sahar, Eric Rosenthal, Jin Jing, Elahe Bordbar, Solomon Kassa, Mohammad Tabaeizadeh, Hassan Aboul Nour, et al. 2020. <span>“36: BURDEN OF EEG ICTAL-INTERICTAL CONTINUUM ACTIVITY PREDICTS POOR OUTCOME IN CRITICALLY ILL PATIENTS.”</span> <em>Critical Care Medicine</em> 48 (1).
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
   };
-  if (!("IntersectionObserver" in window)) { fallback(); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("revealed"); io.unobserve(e.target); }
+  anchorJS.add('.anchored');
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    target: function(trigger) {
+      return trigger.previousElementSibling;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
     });
-  }, { rootMargin: "0px 0px -10% 0px" });
-  els.forEach(function (el) { io.observe(el); });
-})();
+  }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
 </script>
-</body>
-</html>
+</div> <!-- /content -->
+
+
+
+</body></html>

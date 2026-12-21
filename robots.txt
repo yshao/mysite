@@ -1,2 +1,1 @@
-User-agent: *
-Allow: /
+Sitemap: https://yshao.github.io/mysite/sitemap.xml
